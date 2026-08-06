@@ -1,0 +1,68 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <IsPackable>false</IsPackable>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <NoWarn>$(NoWarn);CS1591;xUnit1013</NoWarn>
+  </PropertyGroup>
+
+  <!--
+    STUDY-PROJECT NOTE: this only covers the test suites for types that actually live in
+    src/System.Collections.csproj (LinkedList, OrderedDictionary, PriorityQueue,
+    SortedDictionary, SortedList, SortedSet, Stack, BitArray, StructuralComparisons).
+    List/Dictionary/HashSet<T>/Queue and their test suites are excluded: those types are
+    implemented in System.Private.CoreLib, which wasn't part of this download, so testing
+    them here would only exercise the SDK's built-in copy, not vendored source.
+  -->
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.12.0" />
+    <PackageReference Include="xunit" Version="2.9.2" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="2.8.2" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\src\System.Collections.csproj" Aliases="study" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Shared contract-test base classes, vendored from dotnet/runtime's Common/tests -->
+    <Compile Include="Common\System\AssertExtensions.cs" />
+    <Compile Include="Common\System\Collections\CollectionAsserts.cs" />
+    <Compile Include="Common\System\Collections\ICollection.NonGeneric.Tests.cs" />
+    <Compile Include="Common\System\Collections\ICollection.Generic.Tests.cs" />
+    <Compile Include="Common\System\Collections\IDictionary.NonGeneric.Tests.cs" />
+    <Compile Include="Common\System\Collections\IDictionary.Generic.Tests.cs" />
+    <Compile Include="Common\System\Collections\IEnumerable.NonGeneric.Tests.cs" />
+    <Compile Include="Common\System\Collections\IEnumerable.Generic.Tests.cs" />
+    <Compile Include="Common\System\Collections\IList.NonGeneric.Tests.cs" />
+    <Compile Include="Common\System\Collections\IList.Generic.Tests.cs" />
+    <Compile Include="Common\System\Collections\IGenericSharedAPI.Tests.cs" />
+    <Compile Include="Common\System\Collections\ISet.Generic.Tests.cs" />
+    <Compile Include="Common\System\Collections\TestBase.NonGeneric.cs" />
+    <Compile Include="Common\System\Collections\TestBase.Generic.cs" />
+    <Compile Include="Common\System\Collections\DebugView.Tests.cs" />
+    <Compile Include="Common\System\Collections\DictionaryEntry.Tests.cs" />
+    <Compile Include="Common\System\Collections\TestingTypes.cs" />
+    <Compile Include="Common\System\Collections\IDictionary.Generic.Tests.netcoreapp.cs" />
+    <Compile Include="Common\System\Collections\IDictionary.NonGeneric.Tests.netcoreapp.cs" />
+    <Compile Include="Common\System\EnumTypes.cs" />
+    <Compile Include="Common\System\Diagnostics\DebuggerAttributes.cs" />
+    <Compile Include="Common\System\TestAttributesShim.cs" />
+
+    <!-- Suites for the types vendored in src/System.Collections.csproj -->
+    <Compile Include="StructuralComparisonsTests.cs" />
+    <Compile Include="BitArray\*.cs" />
+    <Compile Include="Generic\LinkedList\*.cs" />
+    <Compile Include="Generic\OrderedDictionary\*.cs" />
+    <Compile Include="Generic\PriorityQueue\*.cs" />
+    <Compile Include="Generic\SortedDictionary\*.cs" />
+    <Compile Include="Generic\SortedList\*.cs" />
+    <Compile Include="Generic\SortedSet\*.cs" />
+    <Compile Include="Generic\Stack\*.cs" />
+  </ItemGroup>
+
+</Project>
